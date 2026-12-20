@@ -11,7 +11,7 @@ const cookieOpts = () => ({ httpOnly: true, secure: isProd(), sameSite: isProd()
 const sendAuth = (res, user, status = 200) => {
   const token = jwt.sign({ id: user._id }, process.env.JWT_SECRET, { expiresIn: '7d' });
   res.cookie('token', token, { ...cookieOpts(), maxAge: 7 * 24 * 60 * 60 * 1000 });
-  res.status(status).json({ success: true, data: { user } });
+  res.status(status).json({ success: true, data: { user, token } });
 };
 
 exports.register = asyncHandler(async (req, res) => {
