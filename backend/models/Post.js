@@ -23,9 +23,8 @@ const postSchema = new mongoose.Schema(
   { timestamps: true }
 );
 
-postSchema.pre('validate', function (next) {
-  if (!this.text && !this.image) return next(new Error('A post needs text or an image'));
-  next();
+postSchema.pre('validate', function () {
+  if (!this.text && !this.image) throw new Error('A post needs text or an image');
 });
 
 postSchema.index({ createdAt: -1 });

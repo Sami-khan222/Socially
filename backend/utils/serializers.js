@@ -1,18 +1,22 @@
 const author = (u) =>
   u && u._id ? { id: String(u._id), fullName: u.fullName, username: u.username, profileImage: u.profileImage || '' } : null;
 
-const shapePost = (p, meId) => ({
-  id: String(p._id),
-  text: p.text,
-  image: p.image,
-  createdAt: p.createdAt,
-  updatedAt: p.updatedAt,
-  author: author(p.userId),
-  likes: p.likes.map((l) => ({ userId: String(l.userId), username: l.username })),
-  likeCount: p.likes.length,
-  likedByMe: p.likes.some((l) => String(l.userId) === String(meId)),
-  commentCount: p.comments.length,
-});
+const shapePost = (p, meId) => {
+  const likes = p.likes || [];
+  const comments = p.comments || [];
+  return {
+    id: String(p._id),
+    text: p.text || '',
+    image: p.image || '',
+    createdAt: p.createdAt,
+    updatedAt: p.updatedAt,
+    author: author(p.userId),
+    likes: likes.map((l) => ({ userId: String(l.userId), username: l.username })),
+    likeCount: likes.length,
+    likedByMe: likes.some((l) => String(l.userId) === String(meId)),
+    commentCount: comments.length,
+  };
+};
 
 const shapeComment = (c) => ({
   id: String(c._id),
